@@ -4,17 +4,16 @@
 - PDF From Drive to Pinecone Vector Store (RAG data loader and QA)
 - ElevenLabs Voice AI From Database (voice responses powered by RAG)
 
-### Workflow Examples
-![Pinecone Workflow](PDF%20From%20Drive%20to%20Pinecone%20Vector%20Store/pinecone_workflow.png)
-
-![ElevenLabs Voice AI workflow](Eleven%20Labs%20Voice%20AI%20From%20Pinecone%20Database/voice_ai_workflow.png)
 
 ### Repository scope
 - This repository will host multiple n8n agents over time (e.g., data loaders, RAG utilities, voice assistants).
 - Each agent will live in its own folder with an importable `.json` workflow and optional diagram/docs.
 
 ### Agents in this repo
+![Pinecone Workflow](PDF%20From%20Drive%20to%20Pinecone%20Vector%20Store/pinecone_workflow.png)
 - PDF From Drive to Pinecone Vector Store: loads PDFs from Google Drive, chunks text, embeds, and upserts into Pinecone; enables QA over your documents.
+
+![ElevenLabs Voice AI workflow](Eleven%20Labs%20Voice%20AI%20From%20Pinecone%20Database/voice_ai_workflow.png)
 - ElevenLabs Voice AI From Database: exposes a webhook that answers questions using a Pinecone vector store and returns voice audio via ElevenLabs.
 
 ### How to import any agent
