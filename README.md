@@ -1,12 +1,27 @@
-## n8n Agents – PDF From Drive to Pinecone Vector Store
+## n8n Agents
 
-**Purpose**: This repo contains an n8n workflow that fetches PDFs from Google Drive, chunks the text, and upserts vectors into a Pinecone index for retrieval-augmented workflows.
+**Purpose**: This repository houses multiple n8n agents. Currently included:
+- PDF From Drive to Pinecone Vector Store (RAG data loader and QA)
+- ElevenLabs Voice AI From Database (voice responses powered by RAG)
 
-![Workflow diagram](PDF%20From%20Drive%20to%20Pinecone%20Vector%20Store/pinecone_workflow.png)
+### Workflow Examples
+![Pinecone Workflow](PDF%20From%20Drive%20to%20Pinecone%20Vector%20Store/pinecone_workflow.png)
 
-### Contents
-- `PDF From Drive to Pinecone Vector Store/PDF-From-Drive-To-Pinecone.json`: Importable n8n workflow
-- `PDF From Drive to Pinecone Vector Store/pinecone_workflow.png`: High-level flow diagram
+![ElevenLabs Voice AI workflow](Eleven%20Labs%20Voice%20AI%20From%20Pinecone%20Database/voice_ai_workflow.png)
+
+### Repository scope
+- This repository will host multiple n8n agents over time (e.g., data loaders, RAG utilities, voice assistants).
+- Each agent will live in its own folder with an importable `.json` workflow and optional diagram/docs.
+
+### Agents in this repo
+- PDF From Drive to Pinecone Vector Store: loads PDFs from Google Drive, chunks text, embeds, and upserts into Pinecone; enables QA over your documents.
+- ElevenLabs Voice AI From Database: exposes a webhook that answers questions using a Pinecone vector store and returns voice audio via ElevenLabs.
+
+### How to import any agent
+1) In n8n: Workflows → Import from File → select the agent `.json` under its folder.
+2) Create/assign credentials (OpenAI, Pinecone, Google Drive, ElevenLabs as applicable).
+3) Update node parameters (index name/namespace, model IDs, folder IDs, etc.).
+4) Execute the workflow or trigger the webhook to test.
 
 ### Prerequisites
 - n8n (cloud or self-hosted) `>= 1.0`
@@ -46,6 +61,10 @@
 PDF From Drive to Pinecone Vector Store/
   ├─ PDF-From-Drive-To-Pinecone.json
   └─ pinecone_workflow.png
+
+Eleven Labs Voice AI From Pinecone Database/
+  ├─ Eleven-Labs-Voice-AI-From-Database.json
+  └─ voice_ai_workflow.png
 ```
 
 ### License
